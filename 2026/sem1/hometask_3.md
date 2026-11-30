@@ -1,5 +1,8 @@
 Реализовать интерпретатор текстовых файлов, описывающих команды над 2D фигурами.
 
+Заготовка:  
+https://github.com/ivafanas/cpp_shad_students/tree/master/2026/sem1/lab3_stub/render
+
 Набор команд:
 
 ```
