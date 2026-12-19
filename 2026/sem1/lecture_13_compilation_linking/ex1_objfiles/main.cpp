@@ -1,34 +1,27 @@
-#include "math_utils.h"
-#include "string_utils.h"
+#include "cube.h"
 
 #include <cstdio>
-#include <cstring>
+#include <cstdlib>
 
-void print_help() noexcept
-{
-    std::puts("USAGE:");
-    std::puts("    exmaple.bin mmul 3 4");
-    std::puts("        12");
-    std::puts("    exmaple.bin smul 3 4");
-    std::puts("        3333");
-    std::puts("");
-    std::puts("Errors processing is not implemented in order to simplify example");
+void print_help(const char *program) {
+    std::printf("USAGE: %s <number>\n", program);
 }
 
-int main(int argc, char** argv)
-{
-    if (argc != 4)
-    {
-        print_help();
+int convert_to_int(const char *s) {
+    return std::atoi(s);
+}
+
+int sqr(const char *s) {
+    const int n = convert_to_int(s);
+    return n * n;
+}
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        print_help(argv[0]);
         return 1;
     }
-
-    const char* const op = argv[1];
-    const char* const a1 = argv[2];
-    const char* const a2 = argv[3];
-    if (!std::strcmp(op, "mmul"))
-        math_utils::mul(a1, a2);
-    else if (!std::strcmp(op, "smul"))
-        string_utils::mul(a1, a2);
+    std::printf("n**2 = %d\n", sqr(argv[1]));
+    std::printf("n**3 = %d\n", cube(argv[1]));
     return 0;
 }
